@@ -1,0 +1,6 @@
+{
+  "name": "Lemper Sepinggan Official",
+  "description": "Website resmi dan katalog pemesanan Lemper Sepinggan Balikpapan sejak 2015. Menyediakan Lemper Bakar, Kue Tradisional, Bakpao & Mantau, Bakery, Pastry, dan Onigiri.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
