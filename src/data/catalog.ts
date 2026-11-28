@@ -154,6 +154,16 @@ export const PROMO_CODES: PromoCode[] = [
     minSubtotal: 0,
     minQty: 20,
   },
+  {
+    code: 'FOLLOWLS10',
+    title: 'Diskon 10% Khusus Follower @lempersepinggan',
+    description:
+      'Potongan 10% (maks. Rp 25.000) khusus pengikut Instagram & TikTok @lempersepinggan, min. belanja Rp 75.000.',
+    type: 'percent',
+    value: 10,
+    minSubtotal: 75000,
+    maxDiscount: 25000,
+  },
 ];
 
 export const PRODUCTS: Product[] = [

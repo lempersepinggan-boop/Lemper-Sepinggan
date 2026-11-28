@@ -20,6 +20,11 @@ import type {
   PaymentMethod,
 } from '../types';
 import {
+  trackCheckoutCreated,
+  trackPromoApplied,
+  trackWhatsAppOrderClick,
+} from '../utils/analytics';
+import {
   BRAND_CONTACT,
   buildOrderSummaryText,
   buildWhatsAppUrl,
@@ -138,7 +143,9 @@ export function CartDrawer({
     if (!cleaned) return;
     const found = PROMO_CODES.find((p) => p.code === cleaned);
     if (!found) {
-      setPromoError('Kode promo tidak ditemukan. Coba SEPINGGAN10, HEMAT15, atau ONGKIRBPN.');
+      setPromoError(
+        'Kode promo tidak ditemukan. Coba SEPINGGAN10, HEMAT15, ONGKIRBPN, atau FOLLOWLS10.'
+      );
       return;
     }
     if (found.minQty && totalQty < found.minQty) {
@@ -155,6 +162,7 @@ export function CartDrawer({
     }
     setPromoError(null);
     onApplyPromoCode(found.code);
+    trackPromoApplied(found.code);
     setPromoInput('');
   };
 
@@ -175,6 +183,7 @@ export function CartDrawer({
     }
     setPromoError(null);
     onApplyPromoCode(code);
+    trackPromoApplied(code);
   };
 
   const handleCheckoutSubmit = (e: FormEvent) => {
@@ -231,6 +240,7 @@ export function CartDrawer({
       plainSummary,
     };
 
+    trackCheckoutCreated(orderNumber, finalGrandTotal, totalQty);
     setConfirmedOrder(order);
     onClearCart();
     setStep('receipt');
@@ -818,6 +828,9 @@ export function CartDrawer({
                 href={confirmedOrder.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackWhatsAppOrderClick('checkout_receipt_whatsapp', confirmedOrder.grandTotal)
+                }
                 className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-lg bg-[#1B4332] hover:bg-[#143326] text-white text-sm font-semibold transition-colors"
               >
                 <MessageCircle className="w-4 h-4 shrink-0" />

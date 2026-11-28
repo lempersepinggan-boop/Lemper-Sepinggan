@@ -15,6 +15,8 @@ import { CartDrawer } from './components/CartDrawer';
 import { Navbar } from './components/Navbar';
 import { ProductModal } from './components/ProductModal';
 import { SafeImage } from './components/SafeImage';
+import { SocialGrowthSection } from './components/SocialGrowthSection';
+import { TestimonialsSection } from './components/TestimonialsSection';
 import {
   BRAND_LOGO_URL,
   CATEGORIES,
@@ -25,6 +27,14 @@ import {
   RETAIL_PARTNERS,
 } from './data/catalog';
 import type { CartItem, Product, ProductCategory, ProductVariant } from './types';
+import {
+  initAnalytics,
+  trackAddToCart,
+  trackPromoApplied,
+  trackSocialFollowClick,
+  trackViewProduct,
+  trackWhatsAppOrderClick,
+} from './utils/analytics';
 import {
   BRAND_CONTACT,
   buildPartnershipInquiryUrl,
@@ -88,6 +98,15 @@ export default function App() {
     null
   );
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  useEffect(() => {
+    initAnalytics();
+  }, []);
+
+  useEffect(() => {
+    if (!activeProduct) return;
+    trackViewProduct(activeProduct.name, activeProduct.category, activeProduct.price);
+  }, [activeProduct]);
 
   useEffect(() => {
     if (!activePoster) return;
@@ -178,6 +197,7 @@ export default function App() {
       ];
     });
 
+    trackAddToCart(product.name, product.category, unitPrice, quantity);
     setToastMessage(`${product.name} ditambahkan ke keranjang`);
   };
 
@@ -202,6 +222,7 @@ export default function App() {
 
   const handleApplyPromoFromBanner = (code: string) => {
     setAppliedPromoCode(code);
+    trackPromoApplied(code);
     setToastMessage(`Kode promo ${code} siap digunakan di keranjang`);
     if (cart.length > 0) {
       setIsCartOpen(true);
@@ -593,7 +614,7 @@ export default function App() {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                {PROMO_CODES.map((promo) => {
+                {PROMO_CODES.filter((p) => p.code !== 'FOLLOWLS10').map((promo) => {
                   const isApplied = appliedPromoCode === promo.code;
                   return (
                     <div
@@ -718,6 +739,7 @@ export default function App() {
                 href={partnershipUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackWhatsAppOrderClick('partnership_section')}
                 className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#1B4332] hover:bg-[#143326] text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
               >
                 <MessageCircle className="w-3.5 h-3.5" />
@@ -803,6 +825,7 @@ export default function App() {
                   href={directWaUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackWhatsAppOrderClick('direct_cs_callout')}
                   className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg bg-white text-[#1B4332] hover:bg-[#F3F3EF] text-sm font-semibold transition-colors whitespace-nowrap"
                 >
                   <MessageCircle className="w-4 h-4 shrink-0" />
@@ -844,6 +867,15 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        {/* SECTION 6: TESTIMONIAL & ULASAN PELANGGAN (LOCAL SEO & SOCIAL PROOF) */}
+        <TestimonialsSection />
+
+        {/* SECTION 7: KOMUNITAS @LEMPERSEPINGGAN & PROMO KHUSUS FOLLOWER */}
+        <SocialGrowthSection
+          appliedPromoCode={appliedPromoCode}
+          onApplyFollowerPromo={handleApplyPromoFromBanner}
+        />
       </main>
 
       {/* CLEAN EDITORIAL FOOTER */}
@@ -890,6 +922,11 @@ export default function App() {
                     Tanya Jawab (FAQ)
                   </a>
                 </li>
+                <li>
+                  <a href="#ulasan" className="hover:text-[#1B4332] transition-colors">
+                    Ulasan Pelanggan
+                  </a>
+                </li>
               </ul>
             </div>
 
@@ -902,6 +939,7 @@ export default function App() {
                   href={directWaUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackWhatsAppOrderClick('footer_whatsapp')}
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#1B4332] hover:bg-[#143326] text-white text-xs font-semibold transition-colors whitespace-nowrap"
                 >
                   <MessageCircle className="w-4 h-4 shrink-0" />
@@ -915,6 +953,7 @@ export default function App() {
                   href={BRAND_CONTACT.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackSocialFollowClick('instagram')}
                   aria-label="Instagram resmi Lemper Sepinggan"
                   className="inline-flex items-center gap-2 px-3.5 py-2.5 min-h-[42px] rounded-lg border border-[#E4E4DD] bg-[#FAFAF8] hover:bg-[#1B4332] hover:border-[#1B4332] text-[#1A1C19] hover:text-white text-xs font-semibold transition-colors whitespace-nowrap"
                 >
@@ -940,6 +979,7 @@ export default function App() {
                   href={BRAND_CONTACT.tiktokUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackSocialFollowClick('tiktok')}
                   aria-label="TikTok resmi Lemper Sepinggan"
                   className="inline-flex items-center gap-2 px-3.5 py-2.5 min-h-[42px] rounded-lg border border-[#E4E4DD] bg-[#FAFAF8] hover:bg-[#1B4332] hover:border-[#1B4332] text-[#1A1C19] hover:text-white text-xs font-semibold transition-colors whitespace-nowrap"
                 >
@@ -959,6 +999,7 @@ export default function App() {
                   href={BRAND_CONTACT.facebookUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackSocialFollowClick('facebook')}
                   aria-label="Facebook resmi Lemper Sepinggan"
                   className="inline-flex items-center gap-2 px-3.5 py-2.5 min-h-[42px] rounded-lg border border-[#E4E4DD] bg-[#FAFAF8] hover:bg-[#1B4332] hover:border-[#1B4332] text-[#1A1C19] hover:text-white text-xs font-semibold transition-colors whitespace-nowrap"
                 >

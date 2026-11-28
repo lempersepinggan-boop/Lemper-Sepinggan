@@ -14,9 +14,14 @@ Hubungkan repositori GitHub ini di **Cloudflare Dashboard → Workers & Pages �
 | **Build output directory** | `dist` |
 | **Root directory** | *(kosongkan)* |
 
-### Environment Variable (Opsional / Direkomendasikan)
-Proyek ini sudah menyertakan `.node-version` (`22`). Jika ingin memastikan ulang di Cloudflare Pages (**Settings → Variables and Secrets**), tambahkan:
-- `NODE_VERSION` = `22`
+### Environment Variables di Cloudflare Pages (**Settings → Variables and Secrets**)
+Proyek ini sudah menyertakan `.node-version` (`22`). Variabel berikut dapat ditambahkan:
+- `NODE_VERSION` = `22` *(opsional pengaman build)*
+- `VITE_GA4_MEASUREMENT_ID` = `G-XXXXXXXXXX` *(Google Analytics 4)*
+- `VITE_META_PIXEL_ID` = `123456789012345` *(Meta Pixel untuk iklan Instagram & Facebook)*
+- `VITE_TIKTOK_PIXEL_ID` = `CXXXXXXXXXXXXXXXXXXX` *(TikTok Pixel untuk TikTok & Spark Ads)*
+
+*(Setelah menambahkan variabel di Cloudflare Pages, lakukan **Retry deployment** atau push commit baru agar pixel aktif otomatis di seluruh halaman).*
 
 ### Custom Domain
 Setelah deployment pertama menghasilkan URL `*.pages.dev`, masuk ke tab **Custom domains** pada proyek Cloudflare Pages dan tambahkan:
