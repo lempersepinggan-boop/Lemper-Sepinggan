@@ -1,0 +1,17 @@
+{
+  "name": "Lemper Sepinggan Official — Oleh-Oleh Khas & Kuliner Balikpapan",
+  "short_name": "Lemper Sepinggan",
+  "description": "Katalog resmi Lemper Sepinggan, Lemper Balikpapan, Oleh-Oleh Khas Balikpapan, Jajanan Balikpapan, dan Onigiri Sugoi sejak 2015.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAFAF8",
+  "theme_color": "#1B4332",
+  "lang": "id-ID",
+  "icons": [
+    {
+      "src": "/assets/aistudio/Logo_Lemper_Sepinggan_HD_4x_5a02c858.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

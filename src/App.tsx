@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
   Check,
+  ChevronDown,
   ExternalLink,
   Maximize2,
   MessageCircle,
@@ -34,6 +35,34 @@ import {
 type SortOption = 'featured' | 'price_asc' | 'price_desc';
 
 const CART_STORAGE_KEY = 'lemper_sepinggan_cart_v1';
+
+const FAQ_ITEMS = [
+  {
+    question: 'Di mana tempat membeli Lemper Sepinggan dan Lemper Balikpapan?',
+    answer:
+      'Lemper Sepinggan dapat dipesan langsung melalui website resmi www.lempersepinggan.com atau WhatsApp 0857-5227-5515 dengan pengiriman kurir area Kota Balikpapan. Produk Lemper Balikpapan ini juga bermitra dengan jaringan ritel modern seperti Indomaret, Alfamart, Alfamidi, Maxi Lux, Yova Bakery, dan AVA Frozen.',
+  },
+  {
+    question: 'Mengapa Lemper Sepinggan populer sebagai oleh-oleh khas Balikpapan?',
+    answer:
+      'Berdiri sejak 2015 dan mulai dikenal luas melalui 5 outlet di Bandara SAMS Sepinggan pada 2018, Lemper Sepinggan menjadi ikon kuliner Balikpapan dan oleh-oleh Balikpapan favorit wisatawan maupun warga lokal berkat lemper bakar ketan pulen beraroma daun pisang dengan varian Ayam Suwir, Ayam Rica, Tuna Pedas, dan Rendang Ayam.',
+  },
+  {
+    question: 'Apakah Lemper Sepinggan merupakan pemasok Lemper Indomaret?',
+    answer:
+      'Ya. Sejak 2019 Lemper Sepinggan dipercaya sebagai pemasok lemper di lebih dari 50 toko Indomaret di Balikpapan dan Samarinda, sehingga banyak dikenal masyarakat sebagai Lemper Indomaret. Selain Indomaret, sejak 2023 Lemper Sepinggan juga dipercaya memasok ke Alfamart dan Alfamidi.',
+  },
+  {
+    question: 'Apa itu Onigiri Sugoi dan bagaimana cara pesan Onigiri Balikpapan?',
+    answer:
+      'Onigiri Sugoi adalah brand nasi kepal Jepang buatan Lemper Sepinggan yang pernah terpilih menjadi pemasok onigiri Indomaret (2021–2023) di Samarinda, Balikpapan, dan Manado. Anda bisa memesan Onigiri Balikpapan varian Tuna Mayo, Chicken Teriyaki, Ayam Geprek, Chicken Mayo, dan Sosis Blackpepper langsung melalui katalog di www.lempersepinggan.com.',
+  },
+  {
+    question: 'Selain Lemper, apa saja pilihan jajanan Balikpapan dan kuliner lainnya?',
+    answer:
+      'Selain Lemper Bakar, Lemper Sepinggan menyediakan beragam jajanan Balikpapan dan kuliner Balikpapan berkualitas seperti Pastel, Risoles, Sosis Solo, Dadar Gulung, Bakpao Fresh & Frozen 10 varian rasa, Mantau Goreng Khas Balikpapan, DONAT GANAL 90 gram, French Butter Croissant, serta paket snack box rapat dan kemitraan kafe.',
+  },
+] as const;
 
 function loadSavedCart(): CartItem[] {
   try {
@@ -783,6 +812,38 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        {/* SECTION 5: FAQ RESMI LEMPER SEPINGGAN & KULINER BALIKPAPAN */}
+        <section id="faq" className="py-14 lg:py-20 bg-[#F3F3EF] border-t border-[#E4E4DD]">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div>
+              <p className="text-xs font-medium text-[#575B53]">
+                Informasi &amp; Tanya Jawab · Kuliner Balikpapan
+              </p>
+              <h2 className="mt-2 font-display text-2xl sm:text-3xl font-semibold text-[#1A1C19] tracking-tight">
+                Pertanyaan Seputar Lemper Sepinggan, Oleh-Oleh &amp; Onigiri Sugoi
+              </h2>
+            </div>
+
+            <div className="mt-8 divide-y divide-[#DFDFD7] border-y border-[#DFDFD7]">
+              {FAQ_ITEMS.map((item, index) => (
+                <details
+                  key={item.question}
+                  open={index === 0}
+                  className="group py-4 sm:py-5"
+                >
+                  <summary className="flex items-center justify-between gap-4 list-none cursor-pointer text-left font-display text-base sm:text-lg font-semibold text-[#1A1C19] hover:text-[#1B4332] transition-colors">
+                    <span>{item.question}</span>
+                    <ChevronDown className="w-4 h-4 text-[#575B53] shrink-0 transition-transform duration-200 group-open:rotate-180" />
+                  </summary>
+                  <p className="mt-3 pr-6 text-xs sm:text-sm text-[#4A4E47] leading-relaxed">
+                    {item.answer}
+                  </p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
       </main>
 
       {/* CLEAN EDITORIAL FOOTER */}
@@ -822,6 +883,11 @@ export default function App() {
                 <li>
                   <a href="#cara-pesan" className="hover:text-[#1B4332] transition-colors">
                     Cara Pesan
+                  </a>
+                </li>
+                <li>
+                  <a href="#faq" className="hover:text-[#1B4332] transition-colors">
+                    Tanya Jawab (FAQ)
                   </a>
                 </li>
               </ul>

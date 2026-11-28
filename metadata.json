@@ -1,6 +1,6 @@
 {
   "name": "Lemper Sepinggan Official",
-  "description": "Website resmi dan katalog pemesanan Lemper Sepinggan Balikpapan sejak 2015. Menyediakan Lemper Bakar, Kue Tradisional, Bakpao & Mantau, Bakery, Pastry, dan Onigiri.",
+  "description": "Lemper Sepinggan: Lemper Balikpapan, oleh-oleh khas & jajanan Balikpapan, Lemper Indomaret & Onigiri Sugoi (Onigiri Balikpapan). Pesan WA 0857-5227-5515.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

@@ -1,8 +1,42 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
   <url>
     <loc>https://www.lempersepinggan.com/</loc>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.lempersepinggan.com/assets/aistudio/Traditional_Indonesian_Snack_Display_d5f924e7.png</image:loc>
+      <image:title>Lemper Sepinggan — Oleh-Oleh Khas Balikpapan, Jajanan Balikpapan &amp; Onigiri Sugoi</image:title>
+      <image:caption>Display Lemper Bakar, Risoles, Pastel, Onigiri Balikpapan, dan Kuliner Balikpapan dari Lemper Sepinggan Official.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.lempersepinggan.com/src/assets/images/hero_lemper_bakar_1795747945010.jpg</image:loc>
+      <image:title>Lemper Bakar Ayam Suwir — Lemper Sepinggan Balikpapan</image:title>
+      <image:caption>Lemper Bakar khas Balikpapan isi Ayam Suwir bumbu rempah, oleh-oleh Balikpapan sejak 2015.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.lempersepinggan.com/src/assets/images/lemper_ayam_rica_red_1795749899813.jpg</image:loc>
+      <image:title>Lemper Bakar Ayam Rica — Lemper Indomaret &amp; Balikpapan</image:title>
+      <image:caption>Lemper Bakar isi Ayam Rica pedas dari Lemper Sepinggan Balikpapan.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.lempersepinggan.com/src/assets/images/lemper_paket_mix_10_1795749905497.jpg</image:loc>
+      <image:title>Paket Mix Lemper Bakar Isi 10 — Oleh-Oleh Balikpapan</image:title>
+      <image:caption>Box isi 10 Lemper Bakar aneka varian favorit untuk oleh-oleh khas Balikpapan dan hantaran.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.lempersepinggan.com/assets/aistudio/Gourmet_Donuts_in_a_Rustic_Bakery_Tray_24aa8f1d.png</image:loc>
+      <image:title>DONAT GANAL 90 Gram — Bakery &amp; Jajanan Balikpapan</image:title>
+      <image:caption>Donat Ganal berukuran besar bersih dan rapi dari Lemper Sepinggan Balikpapan.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.lempersepinggan.com/assets/aistudio/Bapao_Balikpapan_Fresh___Frozen_2b21095a.png</image:loc>
+      <image:title>Bapao Balikpapan Fresh &amp; Frozen — Lemper Sepinggan</image:title>
+      <image:caption>Poster resmi Bapao Balikpapan Fresh dan Frozen 10 varian rasa buatan Lemper Sepinggan.</image:caption>
+    </image:image>
   </url>
 </urlset>
