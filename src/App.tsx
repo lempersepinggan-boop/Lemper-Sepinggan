@@ -12,6 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import { CartDrawer } from './components/CartDrawer';
+import { HeroVideoCard } from './components/HeroVideoCard';
 import { Navbar } from './components/Navbar';
 import { ProductModal } from './components/ProductModal';
 import { SafeImage } from './components/SafeImage';
@@ -288,9 +289,11 @@ export default function App() {
                     Tradisional, Bakpao &amp; Mantau, Bakery, Pastry, hingga Onigiri yang dipercaya
                     jaringan ritel modern nasional dan kafe pilihan di Balikpapan.
                   </p>
+
+                  <HeroVideoCard />
                 </div>
 
-                <div className="mt-8 flex flex-wrap items-center gap-4">
+                <div className="mt-7 flex flex-wrap items-center gap-4">
                   <a
                     href="#katalog"
                     className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#1B4332] hover:bg-[#143326] text-white text-sm font-semibold transition-colors duration-150 whitespace-nowrap shrink-0"
