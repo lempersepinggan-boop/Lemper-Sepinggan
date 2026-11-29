@@ -12,7 +12,6 @@ import {
   X,
 } from 'lucide-react';
 import { CartDrawer } from './components/CartDrawer';
-import { HeroVideoCard } from './components/HeroVideoCard';
 import { Navbar } from './components/Navbar';
 import { ProductModal } from './components/ProductModal';
 import { SafeImage } from './components/SafeImage';
@@ -289,11 +288,36 @@ export default function App() {
                     Tradisional, Bakpao &amp; Mantau, Bakery, Pastry, hingga Onigiri yang dipercaya
                     jaringan ritel modern nasional dan kafe pilihan di Balikpapan.
                   </p>
-
-                  <HeroVideoCard />
                 </div>
 
-                <div className="mt-7 flex flex-wrap items-center gap-4">
+                {/* Poster Lemper Sepinggan mengisi penuh ruang kosong Hero kiri */}
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActivePoster({
+                      src: '/assets/aistudio/lemper_gambar_asap01_aa326144.jpg',
+                      alt: 'Poster Lemper Sepinggan — Oleh-Oleh Khas Balikpapan Sejak 2015, Lemper Bakar Balikpapan',
+                      label: 'Lemper Sepinggan · Oleh-Oleh Khas Balikpapan Sejak 2015',
+                    })
+                  }
+                  aria-label="Perbesar poster Lemper Sepinggan"
+                  className="group relative mt-6 w-full aspect-[9/16] lg:aspect-auto lg:flex-1 lg:min-h-[360px] rounded-2xl overflow-hidden border border-[#E4E4DD] bg-[#F2EDE2] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4332]"
+                >
+                  <img
+                    src="/assets/aistudio/lemper_gambar_asap01_aa326144.jpg"
+                    alt=""
+                    aria-hidden="true"
+                    className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-55"
+                  />
+                  <img
+                    src="/assets/aistudio/lemper_gambar_asap01_aa326144.jpg"
+                    alt="Poster Lemper Sepinggan — Oleh-Oleh Khas Balikpapan Sejak 2015, Lemper Bakar Balikpapan"
+                    loading="eager"
+                    className="relative z-10 w-full h-full lg:absolute lg:inset-0 object-contain transition-transform duration-300 group-hover:scale-[1.015]"
+                  />
+                </button>
+
+                <div className="mt-8 flex flex-wrap items-center gap-4">
                   <a
                     href="#katalog"
                     className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#1B4332] hover:bg-[#143326] text-white text-sm font-semibold transition-colors duration-150 whitespace-nowrap shrink-0"
