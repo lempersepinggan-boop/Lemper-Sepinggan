@@ -121,7 +121,7 @@ export const COMPANY_MILESTONES: CompanyMilestone[] = [
     title: 'Semakin Dekat dengan Pecinta Ngopi',
     detail:
       'Tahun ini Lemper Sepinggan membuka kemitraan dengan kafe nasional dan lokal, untuk pengadaan kue tradisional premium standar kafe dan hotel, donat, bakpao, mantau dan bakery. Konsep yang ditawarkan cukup menarik karena bisa sistem konsinyasi yang membuat pemilik kafe yang bekerjasama dengan Lemper Sepinggan bisa menekan angka risiko retur barang dan menekan cost produksi kafe secara sangat signifikan.',
-    posterSrc: '/assets/aistudio/Bapao_Balikpapan_Fresh___Frozen_2b21095a.png',
+    posterSrc: '/assets/aistudio/Bapao_Balikpapan_Fresh___Frozen_revisi.jpg',
     posterAlt: 'Poster Bapao Balikpapan Fresh & Frozen — Lemper Sepinggan',
     posterLabel: 'Poster Bapao Balikpapan Fresh & Frozen',
   },
